@@ -1,0 +1,72 @@
+
+@font-face {
+    font-family: iranSans;
+    src: url("../assets/font/A-Iranian-Sans/irsans.ttf");
+}
+
+
+
+@mixin flex-manager ($direction, $justify, $align){
+    display: flex;
+    flex-direction: $direction;
+    justify-content: $justify;
+    align-items: $align;
+}
+
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    body {
+        // font-family: iranSans;
+        .login {
+            direction: rtl;
+            .card {
+                width: 35%;
+                height: 420px;
+                border: 1px solid lightgrey;
+                @include flex-manager(column, center, center);
+                margin: auto;
+                margin-top: 90px;
+                border-radius: 15px;
+                h2, p {
+                    position: relative;
+                    bottom: 10%;
+                    margin: 2%;
+                    text-align: justify;
+                }
+                p {
+                    color: gray;
+                }
+                form {
+                    @include flex-manager(column, center, center);
+                    input, button {
+                    margin: 3%;
+                    padding: 1%;
+                    width: 270px;
+                    border-radius: 5px;
+                    border: 1px solid lightgrey;
+                    font-size: 10px;
+                    }
+                    div {
+                        @include flex-manager(row, center, center);
+                        width: 70%;
+                        a {
+                            text-decoration: none;
+                            color: cornflowerblue;
+                        }
+                    }
+                    button {
+                        background-color: rgb(54, 54, 199);
+                        color: white;
+                    }
+                }
+            }
+        }
+    }
+}
